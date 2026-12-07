@@ -3,14 +3,14 @@
 // Début d'un bloc de script PHP avec la balise ouvrante (vu dans le slide 58)
 
 // Déclaration d'un tableau associatif : clé = nom, valeur = moyenne (vu dans le slide 64)
-$servers{
+$servers = array(
      "api-01"   => array("cpu" => 45, "ram" => 60, "status" => "1"),
       "api-02"   => array("cpu" => 92, "ram" => 70, "status" => "1"),
        "db-prod"   => array("cpu" => 70, "ram" => 95, "status" => "1"),
         "web-01"   => array("cpu" => 30, "ram" => 65, "status" => "0"),
         "web-02"   => array("cpu" => 55, "ram" => 40, "status" => "1"), 
         "cache-01"   => array("cpu" => 88, "ram" => 92, "status" => "1"),
-}
+);
 
 // Fonction avec paramètres et valeur de retour : score = 100 - (cpu + ram) / 2 (vu dans le slide 71)
 function calculerScore($cpu, $ram) {
@@ -48,7 +48,7 @@ $meilleurNom = "";      // nom du serveur ayant le meilleur score
         </tr>
         <?php
         // Boucle foreach sur un tableau associatif : $nom = clé, $infos = tableau de valeurs (vu dans le slide 69)
-        foreach ($serveurs as $nom => $infos) {
+        foreach ($servers as $nom => $infos) {
 
             // Accès aux cases du tableau interne par leur clé (vu dans le slide 64)
             $cpu = $infos["cpu"];
@@ -108,7 +108,7 @@ $meilleurNom = "";      // nom du serveur ayant le meilleur score
         }
 
         // Moyenne des scores sur tous les serveurs : fonction count (vu dans le slide 65)
-        $moyenne = $sommeScores / count($serveurs);
+        $moyenne = $sommeScores / count($servers);
         ?>
     </table>
 
